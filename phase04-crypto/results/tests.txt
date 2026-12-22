@@ -1,0 +1,25 @@
+2026-12-22T19:43:00+09:00
+go version go1.26.8 linux/amd64
+=== RUN   TestIdentity
+PASS trusted server.test
+PASS reject wrong hostname
+PASS reject unknown CA
+PASS reject expired certificate
+PASS RSA-PSS SHA-256
+PASS reject changed message
+--- PASS: TestIdentity (0.07s)
+=== RUN   TestExchange
+PASS X25519 + HKDF-SHA256 matching keys
+PASS distinct directional keys
+PASS distinct nonces
+PASS AES-256-GCM round trips
+PASS reject changed nonce
+PASS reject changed ciphertext
+PASS reject changed tag
+PASS reject changed AAD
+PASS stop before counter wrap
+--- PASS: TestExchange (0.00s)
+=== RUN   TestNonceSequence
+--- PASS: TestNonceSequence (0.00s)
+PASS
+ok  	example.local/crypto-lab/cmd/lab	0.076s

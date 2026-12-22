@@ -1,0 +1,34 @@
+2026/12/22 18:55:35.982666 TCP connected 127.0.0.1:53156 127.0.0.1:49021
+2026/12/22 18:55:35.982768 127.0.0.1:53156 Write 6 "hello "
+2026/12/22 18:55:35.982776 127.0.0.1:53156 Write 6 "world!"
+2026/12/22 18:55:35.982783 TCP server Read 3 "hel"
+2026/12/22 18:55:35.982784 TCP server Read 3 "lo "
+2026/12/22 18:55:35.982785 TCP server Read 3 "wor"
+2026/12/22 18:55:35.982786 TCP server Read 3 "ld!"
+2026/12/22 18:55:35.982787 TCP server EOF
+2026/12/22 18:55:35.982799 127.0.0.1:49021 Write 12 "hello world!"
+2026/12/22 18:55:35.982822 TCP client reply "hello world!" EOF
+2026/12/22 18:55:35.982889 UDP 127.0.0.1:59309 127.0.0.1:49021
+2026/12/22 18:55:35.982899 127.0.0.1:59309 Write 12 "hello world!"
+2026/12/22 18:55:35.982902 UDP server ReadFrom 12 "hello world!"
+2026/12/22 18:55:35.982915 UDP client reply "hello world!"
+PASS
+tcpdump: listening on lo, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+14 packets captured
+28 packets received by filter
+0 packets dropped by kernel
+reading from file /tmp/tmp.U5MNOdIqm0/trace.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+2026-12-22 18:55:35.982586 IP 127.0.0.1.53156 > 127.0.0.1.49021: Flags [S], seq 2817426398, win 65495, options [mss 65495,sackOK,TS val 2619706767 ecr 0,nop,wscale 10], length 0
+2026-12-22 18:55:35.982595 IP 127.0.0.1.49021 > 127.0.0.1.53156: Flags [S.], seq 2029944335, ack 2817426399, win 65483, options [mss 65495,sackOK,TS val 246740438 ecr 2619706767,nop,wscale 10], length 0
+2026-12-22 18:55:35.982603 IP 127.0.0.1.53156 > 127.0.0.1.49021: Flags [.], ack 1, win 64, options [nop,nop,TS val 2619706767 ecr 246740438], length 0
+2026-12-22 18:55:35.982748 IP 127.0.0.1.53156 > 127.0.0.1.49021: Flags [P.], seq 1:7, ack 1, win 64, options [nop,nop,TS val 2619706767 ecr 246740438], length 6
+2026-12-22 18:55:35.982764 IP 127.0.0.1.49021 > 127.0.0.1.53156: Flags [.], ack 7, win 64, options [nop,nop,TS val 246740438 ecr 2619706767], length 0
+2026-12-22 18:55:35.982773 IP 127.0.0.1.53156 > 127.0.0.1.49021: Flags [P.], seq 7:13, ack 1, win 64, options [nop,nop,TS val 2619706767 ecr 246740438], length 6
+2026-12-22 18:55:35.982775 IP 127.0.0.1.49021 > 127.0.0.1.53156: Flags [.], ack 13, win 64, options [nop,nop,TS val 246740438 ecr 2619706767], length 0
+2026-12-22 18:55:35.982779 IP 127.0.0.1.53156 > 127.0.0.1.49021: Flags [F.], seq 13, ack 1, win 64, options [nop,nop,TS val 2619706767 ecr 246740438], length 0
+2026-12-22 18:55:35.982788 IP 127.0.0.1.49021 > 127.0.0.1.53156: Flags [P.], seq 1:13, ack 14, win 64, options [nop,nop,TS val 246740438 ecr 2619706767], length 12
+2026-12-22 18:55:35.982798 IP 127.0.0.1.53156 > 127.0.0.1.49021: Flags [.], ack 13, win 64, options [nop,nop,TS val 2619706767 ecr 246740438], length 0
+2026-12-22 18:55:35.982804 IP 127.0.0.1.49021 > 127.0.0.1.53156: Flags [F.], seq 13, ack 14, win 64, options [nop,nop,TS val 246740438 ecr 2619706767], length 0
+2026-12-22 18:55:35.982810 IP 127.0.0.1.53156 > 127.0.0.1.49021: Flags [.], ack 14, win 64, options [nop,nop,TS val 2619706767 ecr 246740438], length 0
+2026-12-22 18:55:35.982896 IP 127.0.0.1.59309 > 127.0.0.1.49021: UDP, length 12
+2026-12-22 18:55:35.982913 IP 127.0.0.1.49021 > 127.0.0.1.59309: UDP, length 12

@@ -1,0 +1,29 @@
+x-node: &node
+  image: local/network-phase03:lab
+  cap_add: [NET_ADMIN]
+services:
+  router:
+    <<: *node
+    build: .
+    sysctls:
+      net.ipv4.ip_forward: "${LAB_FORWARD:-0}"
+    networks:
+      a: {ipv4_address: 10.203.41.2}
+      b: {ipv4_address: 10.203.42.2}
+  client:
+    <<: *node
+    networks:
+      a: {ipv4_address: 10.203.41.3}
+  server:
+    <<: *node
+    networks:
+      b: {ipv4_address: 10.203.42.3}
+networks:
+  a:
+    driver_opts: {com.docker.network.bridge.enable_ip_masquerade: "false"}
+    ipam:
+      config: [{subnet: 10.203.41.0/24}]
+  b:
+    driver_opts: {com.docker.network.bridge.enable_ip_masquerade: "false"}
+    ipam:
+      config: [{subnet: 10.203.42.0/24}]
