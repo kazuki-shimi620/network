@@ -1,0 +1,29 @@
+2026-12-22T22:05:39+09:00
+go version go1.26.8 linux/amd64
+1 C -> S ClientHello (X25519)
+2 S -> C ServerHello / X25519 + HKDF
+3 C verified certificate and RSA-PSS transcript signature
+4 Both Finished verified / server acceptance confirmed
+5 AES-256-GCM echo verified: LAB-001
+=== RUN   TestHandshake
+=== RUN   TestHandshake/normal
+    main_test.go:16: application sent=true client=<nil> server=<nil>
+=== RUN   TestHandshake/hostname
+    main_test.go:16: application sent=false client=x509: certificate is valid for server.test, not other.test server=EOF
+=== RUN   TestHandshake/signature
+    main_test.go:16: application sent=false client=crypto/rsa: verification error server=EOF
+=== RUN   TestHandshake/serverFinished
+    main_test.go:16: application sent=false client=Finished mismatch server=EOF
+=== RUN   TestHandshake/clientFinished
+    main_test.go:16: application sent=false client=EOF server=Finished mismatch
+=== RUN   TestHandshake/record
+    main_test.go:16: application sent=true client=EOF server=cipher: message authentication failed
+--- PASS: TestHandshake (0.10s)
+    --- PASS: TestHandshake/normal (0.00s)
+    --- PASS: TestHandshake/hostname (0.00s)
+    --- PASS: TestHandshake/signature (0.00s)
+    --- PASS: TestHandshake/serverFinished (0.00s)
+    --- PASS: TestHandshake/clientFinished (0.00s)
+    --- PASS: TestHandshake/record (0.00s)
+PASS
+ok  	example.local/handshake/cmd/lab	0.107s

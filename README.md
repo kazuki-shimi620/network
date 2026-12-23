@@ -1,10 +1,10 @@
 ﻿# ネットワークと暗号通信の実験室
 
-情報セキュリティマネジメント試験で学んだ概念を、Go のコード・パケット・ログを照合して説明できるようにする。まず [環境調査と構築手順](phase01-environment/README.md) を参照。[Phase 2](phase02-sockets/README.md)、[Phase 3](phase03-routing/README.md)、[Phase 4](phase04-crypto/README.md) の実測まで完了。
+情報セキュリティマネジメント試験で学んだ概念を、Go のコード・パケット・ログを照合して説明できるようにする。まず [環境調査と構築手順](phase01-environment/README.md) を参照。[Phase 2](phase02-sockets/README.md)、[Phase 3](phase03-routing/README.md)、[Phase 4](phase04-crypto/README.md) に続き、[Phase 5](phase05-handshake/README.md) の実測まで完了。
 
 ## ロードマップ
 
-各行のディレクトリを独立した実験単位にする。Phase 5 以降は構成案。
+各行のディレクトリを独立した実験単位にする。[Phase 5 の実験結果](phase05-handshake/README.md)まで確認済み。Phase 6 以降は構成案。
 
 |段階・配置案|実験の流れ|完了の目安|
 |---|---|---|
@@ -29,3 +29,7 @@ flowchart LR
 ```
 
 既存経路と重ならないサブネットを選ぶ。両網に参加するのはルーターだけ。両端に相手網への経路を設定し、転送とフィルタはルーターの名前空間内に限定する。外部公開ポートは不要。
+
+## Phase 7 以降の構想
+
+[ネットワーク構成図・用語集・監視演習](NETWORK-LAB.md) を参照。
